@@ -1,0 +1,26 @@
+Tiny runtime base layer for C/C++ projects.
+
+This runtime is Win32 layer replacement for C Runtime (libc).
+
+A C style API that works with C and C++.
+The currently supported C version is C99.
+
+Currently supported compilers are:
+    - MSVC
+    - GCC
+
+
+X86 doesn't work 100% on MSVC.
+X86 is currently broken on GCC.
+
+
+Use:    #define TINYRT_GENERAL_IMPLEMENTATION
+before: #include "general.h"
+to include the implementation code.
+
+You'll have to compile with -GS- -Gs1000000000 on MSVC or with
+-mno-stack-arg-probe on GCC to disable _chkstk and also specify 
+stack size for the program:
+    /stack:0x200000,200000   (MSVC)
+    --stack=0x200000,200000  (GCC)
+Or you can implement the _chkstk.
